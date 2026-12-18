@@ -6,7 +6,7 @@ export const FACEBOOK_URL =
     "https://www.facebook.com/as.store4?rdid=ra7ggtutQXSpSJ7H&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1D2J4YntUZ%2F#";
 
 // رابط الموقع المنشور (لو غيرت مكان الرفع غيّر الرابط ده)
-export const SITE_URL = "https://mostafaramy1.github.io/mens-store/";
+export const SITE_URL = "https://men-s-store.github.io/";
 
 // صفحة لكل منتج فيها صورته، عشان واتساب يعرض الصورة في الرسالة
 export const productLink = (id) => `${SITE_URL}p/${id}.html`;
