@@ -1,5 +1,5 @@
 import { useStore } from "../context/StoreContext";
-import { formatPrice, whatsappLink } from "../data/store";
+import { formatPrice, productLink, whatsappLink } from "../data/store";
 
 export default function CartDrawer() {
     const { isCartOpen, setCartOpen, cartItems, cartCount, cartTotal, updateQty, removeFromCart, clearCart, selectCategory } =
@@ -9,9 +9,9 @@ export default function CartDrawer() {
         "مرحباً، أريد طلب المنتجات التالية:",
         "",
         ...cartItems.map(
-            (item, i) => `${i + 1}. ${item.disc} (${item.id}) × ${item.qty} = ${formatPrice(item.price * item.qty)}`,
+            (item, i) =>
+                `${i + 1}. ${item.disc} (${item.id}) × ${item.qty} = ${formatPrice(item.price * item.qty)}\n${productLink(item.id)}\n`,
         ),
-        "",
         `الإجمالي: ${formatPrice(cartTotal)}`,
     ].join("\n");
 

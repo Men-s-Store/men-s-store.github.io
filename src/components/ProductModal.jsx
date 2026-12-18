@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "../context/StoreContext";
-import { CATEGORY_LABELS, formatPrice, whatsappLink } from "../data/store";
+import { CATEGORY_LABELS, formatPrice, productLink, whatsappLink } from "../data/store";
 import Stars from "./Stars";
 
 export default function ProductModal() {
@@ -74,7 +74,7 @@ export default function ProductModal() {
                             <a
                                 className="whatsapp-btn"
                                 href={whatsappLink(
-                                    `مرحباً، أريد طلب:\n${product.disc} - ${product.sm_disc}\nالكود: ${product.id}\nالكمية: ${qty}\nالسعر: ${formatPrice(product.price * qty)}`,
+                                    `مرحباً، أريد طلب:\n${productLink(product.id)}\n\n${product.disc} - ${product.sm_disc}\nالكود: ${product.id}\nالكمية: ${qty}\nالسعر: ${formatPrice(product.price * qty)}`,
                                 )}
                                 target="_blank"
                                 rel="noreferrer"

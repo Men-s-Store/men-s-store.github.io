@@ -13,7 +13,18 @@ import ScrollTopButton from "./components/ScrollTopButton";
 
 export default function App() {
     const { selectedProduct, setSelectedProduct, isCartOpen, setCartOpen, isMenuOpen, setMenuOpen } = useStore();
-    const anyOverlayOpen = Boolean(selectedProduct) || isCartOpen || isMenuOpen;
+    const { products } = useStore();
+
+    // فتح المنتج تلقائياً لو الرابط فيه ?product=watch1 (جاي من رابط واتساب)
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("product");
+        const product = id && products.find((p) => p.id === id);
+        if (product) setSelectedProduct(product);
+        if (id) window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }, [products, setSelectedProduct]);
+
+    const anyOverlayOpen =Boolean(selectedProduct) || isCartOpen || isMenuOpen;
 
     // منع سكرول الصفحة لما يكون فيه نافذة مفتوحة
     useEffect(() => {
