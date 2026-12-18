@@ -1,17 +1,17 @@
 import { useStore } from "../context/StoreContext";
-import { formatPrice, productLink, whatsappLink } from "../data/store";
+import { formatPrice, whatsappLink } from "../data/store";
 
 export default function CartDrawer() {
     const { isCartOpen, setCartOpen, cartItems, cartCount, cartTotal, updateQty, removeFromCart, clearCart, selectCategory } =
         useStore();
 
     const orderMessage = [
-        "مرحباً، أريد طلب المنتجات التالية:",
+        "السلام عليكم، أريد طلب المنتجات التالية:",
         "",
         ...cartItems.map(
-            (item, i) =>
-                `${i + 1}. ${item.disc} (${item.id}) × ${item.qty} = ${formatPrice(item.price * item.qty)}\n${productLink(item.id)}\n`,
+            (item, i) => `${i + 1}. ${item.disc} (${item.id}) × ${item.qty} = ${formatPrice(item.price * item.qty)}`,
         ),
+        "",
         `الإجمالي: ${formatPrice(cartTotal)}`,
     ].join("\n");
 
